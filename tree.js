@@ -13,7 +13,8 @@ let highlightedNode = null;
 export function init() {
     // Scene setup
     scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x1a1a1a, 0.01);
+    scene.background = new THREE.Color(0x1a1a1a);
+    scene.fog = new THREE.Fog(0x1a1a1a, 50, 200);
     
     // Camera
     camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -33,6 +34,11 @@ export function init() {
     const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
     directionalLight.position.set(1, 1, 1).normalize();
     scene.add(directionalLight);
+
+    // Grid Helper
+    const gridHelper = new THREE.GridHelper(200, 20, 0x444444, 0x444444);
+    gridHelper.position.y = -50;
+    scene.add(gridHelper);
 
     // Controls
     controls = new OrbitControls(camera, renderer.domElement);
@@ -146,4 +152,3 @@ export function highlightNode(nodeId) {
         highlightedNode = nodeMesh;
     }
 }
-

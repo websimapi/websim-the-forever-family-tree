@@ -39,10 +39,10 @@ h1 {
 
 p {
     margin-bottom: 0.5rem;
+    font-size: 0.9rem;
 }
 
 #user-status {
     font-style: italic;
     color: #ccc;
 }
-
